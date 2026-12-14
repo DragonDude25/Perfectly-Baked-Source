@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://ju645ompsdru"]
+
+[ext_resource type="Script" uid="uid://btsjjc3vj54i6" path="res://shoot.gd" id="1_ttj7r"]
+[ext_resource type="AudioStream" uid="uid://wahgmkkokie2" path="res://Clicky Wicky.mp3" id="2_vnmmp"]
+
+[node name="shoot" type="Node2D"]
+script = ExtResource("1_ttj7r")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.135
+autostart = true
+
+[node name="shhoot" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_vnmmp")
+volume_db = 10.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

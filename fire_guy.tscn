@@ -1,0 +1,107 @@
+[gd_scene load_steps=13 format=3 uid="uid://bog15v5gx8rmu"]
+
+[ext_resource type="Script" uid="uid://cmsmsomivcf1j" path="res://fire_guy.gd" id="1_wufj0"]
+[ext_resource type="Texture2D" uid="uid://ctm38imfh182t" path="res://fire guy1 blue1.png" id="2_8070q"]
+[ext_resource type="Texture2D" uid="uid://xph8c16bfkio" path="res://fire guy1.png" id="2_y1y4u"]
+[ext_resource type="Texture2D" uid="uid://mckjv8svbf1c" path="res://fire guy1 blue2.png" id="3_ietta"]
+[ext_resource type="Texture2D" uid="uid://kka6nt4o5y7w" path="res://fire guy2.png" id="3_np218"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8070q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8070q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ietta")
+}],
+"loop": true,
+"name": &"blue",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_y1y4u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_np218")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_np218"]
+size = Vector2(48, 63)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ietta"]
+radius = 21.0
+height = 62.0
+
+[sub_resource type="Gradient" id="Gradient_2j6hf"]
+offsets = PackedFloat32Array(0.012987, 0.688312, 1)
+colors = PackedColorArray(0.960784, 0, 0, 0.784314, 1, 0.270588, 0, 0.784314, 1, 0.164706, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_y1y4u"]
+gradient = SubResource("Gradient_2j6hf")
+fill = 1
+fill_from = Vector2(0.504587, 0.477064)
+fill_to = Vector2(0.889908, 0.146789)
+
+[sub_resource type="Gradient" id="Gradient_8070q"]
+offsets = PackedFloat32Array(0, 0.62987, 1)
+colors = PackedColorArray(0, 0, 1, 1, 0, 0.584314, 1, 1, 0, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ietta"]
+gradient = SubResource("Gradient_8070q")
+fill = 1
+fill_from = Vector2(0.5, 0.527523)
+fill_to = Vector2(0.816514, 0.16055)
+
+[node name="Fire_Guy" type="CharacterBody2D"]
+collision_layer = 128
+collision_mask = 128
+script = ExtResource("1_wufj0")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(2.27374e-13, 0)
+sprite_frames = SubResource("SpriteFrames_8070q")
+autoplay = "default"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5.5)
+shape = SubResource("RectangleShape2D_np218")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 5)
+shape = SubResource("CapsuleShape2D_ietta")
+disabled = true
+
+[node name="PointLight2D3" type="PointLight2D" parent="."]
+rotation = 1.57079
+scale = Vector2(0.5, -0.537)
+energy = 2.8
+blend_mode = 2
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_y1y4u")
+texture_scale = 7.31
+
+[node name="PointLight2D4" type="PointLight2D" parent="."]
+visible = false
+scale = Vector2(0.564795, 0.570282)
+energy = 2.8
+blend_mode = 2
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_ietta")
+texture_scale = 7.31
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

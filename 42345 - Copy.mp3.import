@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://domjln7ewetca"
+path="res://.godot/imported/42345 - Copy.mp3-aa6c0cb2ef0cb0be9a209b5b8c568693.mp3str"
+
+[deps]
+
+source_file="res://42345 - Copy.mp3"
+dest_files=["res://.godot/imported/42345 - Copy.mp3-aa6c0cb2ef0cb0be9a209b5b8c568693.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=20.0
+beat_count=2
+bar_beats=9

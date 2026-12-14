@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3 uid="uid://36uxmtn4sn7k"]
+
+[ext_resource type="Script" uid="uid://cfa1e77sdf8v" path="res://end.gd" id="1_egc6y"]
+[ext_resource type="Texture2D" uid="uid://busdcfagj4bld" path="res://cookiecomix2.png" id="2_lt2ag"]
+[ext_resource type="AudioStream" uid="uid://wdh4nntsdm6l" path="res://speedrun.wav" id="3_lt2ag"]
+
+[node name="End" type="Node2D"]
+script = ExtResource("1_egc6y")
+
+[node name="Cookiecomix2" type="Sprite2D" parent="."]
+texture = ExtResource("2_lt2ag")
+
+[node name="Cookiecomix3" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(5618, 794)
+scale = Vector2(-147.287, -13.5681)
+texture = ExtResource("2_lt2ag")
+
+[node name="zoom" type="Node2D" parent="."]
+position = Vector2(-177, -347)
+
+[node name="zoom2" type="Node2D" parent="."]
+position = Vector2(280, 273)
+
+[node name="zoom3" type="Node2D" parent="."]
+position = Vector2(273, -107)
+
+[node name="zoom4" type="Node2D" parent="."]
+position = Vector2(-220, 77)
+
+[node name="zoom5" type="Node2D" parent="."]
+position = Vector2(-190, 460)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_lt2ag")
+volume_db = 15.0
+autoplay = true

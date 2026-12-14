@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://olsam6mg137q"
+path="res://.godot/imported/Record (online-voice-recorder (mp3cut.net) (1).mp3-fc1714aa85548613b7723540e8743d15.mp3str"
+
+[deps]
+
+source_file="res://Record (online-voice-recorder (mp3cut.net) (1).mp3"
+dest_files=["res://.godot/imported/Record (online-voice-recorder (mp3cut.net) (1).mp3-fc1714aa85548613b7723540e8743d15.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,64 @@
+[gd_scene load_steps=8 format=3 uid="uid://du4vy5mmnp6hu"]
+
+[ext_resource type="Script" uid="uid://bhmel4xnsolv7" path="res://character_body_2d.gd" id="1_5ltu8"]
+[ext_resource type="Texture2D" uid="uid://dcr76hmbd06xl" path="res://fire.png" id="2_x6ecg"]
+[ext_resource type="Script" uid="uid://cn0yw4qdho1gb" path="res://firespin.gd" id="3_icfi2"]
+[ext_resource type="Texture2D" uid="uid://dhw47otvp063f" path="res://fire blue.png" id="4_eo6dx"]
+[ext_resource type="Texture2D" uid="uid://b1vo0d2b3gfad" path="res://particle.png" id="4_icfi2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eo6dx"]
+radius = 11.0
+
+[sub_resource type="Gradient" id="Gradient_eo6dx"]
+offsets = PackedFloat32Array(0.0266667, 0.753333, 1)
+colors = PackedColorArray(0.288518, 0.288518, 0.288518, 1, 0.336608, 0.336608, 0.336608, 1, 0.396889, 0.396889, 0.396889, 0)
+
+[node name="fire" type="CharacterBody2D"]
+script = ExtResource("1_5ltu8")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_eo6dx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_x6ecg")
+script = ExtResource("3_icfi2")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("4_eo6dx")
+script = ExtResource("3_icfi2")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+z_index = -1
+texture = ExtResource("4_icfi2")
+lifetime = 2.0
+lifetime_randomness = 0.2
+direction = Vector2(0, -1)
+spread = 23.7
+gravity = Vector2(0, -1)
+initial_velocity_min = 1.0
+initial_velocity_max = 40.0
+angular_velocity_min = -37.93
+angular_velocity_max = 55.9
+scale_amount_min = 0.25
+color_ramp = SubResource("Gradient_eo6dx")
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="."]
+visible = false
+z_index = -1
+texture = ExtResource("4_icfi2")
+lifetime = 2.0
+lifetime_randomness = 0.2
+direction = Vector2(0, -1)
+spread = 23.7
+gravity = Vector2(0, -1)
+initial_velocity_min = 1.0
+initial_velocity_max = 40.0
+angular_velocity_min = -37.93
+angular_velocity_max = 55.9
+scale_amount_min = 0.25
+color_ramp = SubResource("Gradient_eo6dx")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

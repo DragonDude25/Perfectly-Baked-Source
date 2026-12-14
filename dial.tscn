@@ -1,0 +1,207 @@
+[gd_scene load_steps=26 format=3 uid="uid://cy2wek3q2xwmk"]
+
+[ext_resource type="Script" uid="uid://o03eua7uaf0s" path="res://dial.gd" id="1_3m124"]
+[ext_resource type="Texture2D" uid="uid://yi3fl1n38h4d" path="res://wheel.png" id="2_8v5dl"]
+[ext_resource type="Texture2D" uid="uid://b8ymh2tmbwg3y" path="res://wheel damages2.png" id="2_qd0gg"]
+[ext_resource type="Texture2D" uid="uid://dkpcd1vxbct7" path="res://numbers1.png" id="3_gdnqk"]
+[ext_resource type="Texture2D" uid="uid://cyk8nhg3tu5tt" path="res://numbers_red1.png" id="4_6nj7f"]
+[ext_resource type="Texture2D" uid="uid://26mmqaj8nhbj" path="res://numbers2.png" id="4_m3cko"]
+[ext_resource type="Script" uid="uid://dgjoc3uf4a02o" path="res://sjakefd8a.gd" id="4_q7xwd"]
+[ext_resource type="Texture2D" uid="uid://dxx6xnxg7ny5g" path="res://numbers3.png" id="5_yly0q"]
+[ext_resource type="Texture2D" uid="uid://d4kln7g27f15y" path="res://numbers_red2.png" id="6_0h0tr"]
+[ext_resource type="Texture2D" uid="uid://mpogdlh2h0" path="res://numbers4.png" id="6_l04at"]
+[ext_resource type="Texture2D" uid="uid://c6kwtxgxtmn2j" path="res://numbers5.png" id="7_s5apt"]
+[ext_resource type="Texture2D" uid="uid://dbti6k60661lj" path="res://numbers6.png" id="8_0b2dq"]
+[ext_resource type="Texture2D" uid="uid://bx88qd30oyljg" path="res://numbers_red3.png" id="8_qd0gg"]
+[ext_resource type="Texture2D" uid="uid://bn1d67if6wqxw" path="res://numbers7.png" id="9_bb2nf"]
+[ext_resource type="Texture2D" uid="uid://dxpq5pifqik11" path="res://numbers8.png" id="10_ay6kt"]
+[ext_resource type="Texture2D" uid="uid://uy35e7qau6e" path="res://numbers_red4.png" id="10_q7xwd"]
+[ext_resource type="Texture2D" uid="uid://dhk5c7877k6h2" path="res://numbers9.png" id="11_6nj7f"]
+[ext_resource type="Texture2D" uid="uid://c7vw05b4ueply" path="res://numbers10.png" id="12_0h0tr"]
+[ext_resource type="Texture2D" uid="uid://cxlodl5gc8inv" path="res://numbers_red5.png" id="12_rbbyw"]
+[ext_resource type="Texture2D" uid="uid://dr5ar068mycmv" path="res://numbers_red6.png" id="14_dvuga"]
+[ext_resource type="Texture2D" uid="uid://b8l5mqhluvdya" path="res://numbers_red7.png" id="16_p767l"]
+[ext_resource type="Texture2D" uid="uid://cfq82qh5mxn4t" path="res://numbers_red8.png" id="18_qrhra"]
+[ext_resource type="Texture2D" uid="uid://cissqwdisjaar" path="res://numbers_red9.png" id="20_n30ov"]
+[ext_resource type="Texture2D" uid="uid://hiagp0mt87sq" path="res://numbers_red10.png" id="22_00wmq"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rbbyw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qd0gg")
+}],
+"loop": true,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8v5dl")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="dial" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_3m124")
+
+[node name="dial" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_rbbyw")
+animation = &"dead"
+script = ExtResource("4_q7xwd")
+
+[node name="1" type="Sprite2D" parent="dial"]
+position = Vector2(-1, -40)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_gdnqk")
+
+[node name="1r" type="Sprite2D" parent="dial"]
+visible = false
+position = Vector2(-1, -40)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("4_6nj7f")
+
+[node name="2" type="Sprite2D" parent="dial"]
+position = Vector2(19, -33)
+rotation = 0.523599
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("4_m3cko")
+
+[node name="2r" type="Sprite2D" parent="dial"]
+visible = false
+position = Vector2(19, -33)
+rotation = 0.523599
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("6_0h0tr")
+
+[node name="3" type="Sprite2D" parent="dial"]
+position = Vector2(32, -18)
+rotation = 1.0472
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("5_yly0q")
+
+[node name="3r" type="Sprite2D" parent="dial"]
+visible = false
+position = Vector2(32, -18)
+rotation = 1.0472
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("8_qd0gg")
+
+[node name="4" type="Sprite2D" parent="dial"]
+position = Vector2(36, -1)
+rotation = 1.5708
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("6_l04at")
+
+[node name="4r" type="Sprite2D" parent="dial"]
+visible = false
+position = Vector2(36, -1)
+rotation = 1.5708
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("10_q7xwd")
+
+[node name="5" type="Sprite2D" parent="dial"]
+position = Vector2(32, 17)
+rotation = 2.0944
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("7_s5apt")
+
+[node name="5r" type="Sprite2D" parent="dial"]
+visible = false
+position = Vector2(32, 17)
+rotation = 2.0944
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("12_rbbyw")
+
+[node name="6" type="Sprite2D" parent="dial"]
+position = Vector2(19, 32)
+rotation = 2.61799
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("8_0b2dq")
+
+[node name="6r" type="Sprite2D" parent="dial"]
+visible = false
+position = Vector2(19, 32)
+rotation = 2.61799
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("14_dvuga")
+
+[node name="7" type="Sprite2D" parent="dial"]
+position = Vector2(1, 38)
+rotation = -3.14159
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("9_bb2nf")
+
+[node name="7r" type="Sprite2D" parent="dial"]
+visible = false
+position = Vector2(1, 38)
+rotation = -3.14159
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("16_p767l")
+
+[node name="8" type="Sprite2D" parent="dial"]
+position = Vector2(-16, 32)
+rotation = -2.61799
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("10_ay6kt")
+
+[node name="8r" type="Sprite2D" parent="dial"]
+visible = false
+position = Vector2(-16, 32)
+rotation = -2.61799
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("18_qrhra")
+
+[node name="9" type="Sprite2D" parent="dial"]
+position = Vector2(-29, 21)
+rotation = -2.0944
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("11_6nj7f")
+
+[node name="9r" type="Sprite2D" parent="dial"]
+visible = false
+position = Vector2(-29, 21)
+rotation = -2.0944
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("20_n30ov")
+
+[node name="10" type="Sprite2D" parent="dial"]
+position = Vector2(-37, 3)
+rotation = -1.5708
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_gdnqk")
+
+[node name="10_5" type="Sprite2D" parent="dial/10"]
+position = Vector2(13.6667, 0)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("12_0h0tr")
+
+[node name="10r" type="Sprite2D" parent="dial"]
+visible = false
+position = Vector2(-37, 3)
+rotation = -1.5708
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("4_6nj7f")
+
+[node name="10_5r" type="Sprite2D" parent="dial/10r"]
+position = Vector2(13.6667, 0)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("22_00wmq")
+
+[node name="11" type="Sprite2D" parent="dial"]
+visible = false
+position = Vector2(-27, -25)
+rotation = -0.785398
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("4_6nj7f")
+
+[node name="11_5" type="Sprite2D" parent="dial/11"]
+position = Vector2(15.0572, -0.94281)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("4_6nj7f")

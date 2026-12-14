@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://jtdp46344yob"]
+
+[ext_resource type="Texture2D" uid="uid://b1vo0d2b3gfad" path="res://particle.png" id="1_q7epf"]
+[ext_resource type="Script" uid="uid://wr652pqu6dhy" path="res://explosion.gd" id="2_vxas0"]
+
+[sub_resource type="Gradient" id="Gradient_vxas0"]
+offsets = PackedFloat32Array(0, 0.786667, 1)
+colors = PackedColorArray(0.753132, 0.272503, 9.62615e-08, 1, 0.270588, 0, 0, 1, 0.270588, 0.270588, 0.270588, 0)
+
+[sub_resource type="Gradient" id="Gradient_j4sxf"]
+offsets = PackedFloat32Array(0, 0.706667, 1)
+colors = PackedColorArray(0, 1, 0.972549, 1, 0.14902, 0, 1, 1, 0.196078, 0, 0.788235, 0)
+
+[node name="explosion" type="CPUParticles2D"]
+scale = Vector2(2, 2)
+amount = 12
+texture = ExtResource("1_q7epf")
+lifetime = 0.5
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 45.0
+angle_min = -232.7
+angle_max = 22.0
+scale_amount_min = 0.75
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_vxas0")
+script = ExtResource("2_vxas0")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 12
+texture = ExtResource("1_q7epf")
+lifetime = 0.5
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 45.0
+angle_min = -675.0
+angle_max = 1096.0
+scale_amount_min = 0.75
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_j4sxf")

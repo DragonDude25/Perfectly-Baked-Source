@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3 uid="uid://dr45ejaxmrjjr"]
+
+[ext_resource type="Script" uid="uid://be0nvp1e5p1y0" path="res://tripleshoot.gd" id="1_yy5v7"]
+[ext_resource type="Texture2D" uid="uid://dudbv5fu1uxp3" path="res://hotoodd2.png" id="2_04lu1"]
+[ext_resource type="Texture2D" uid="uid://7c15wv4qcj5i" path="res://blue hotodd.png" id="3_evo0g"]
+[ext_resource type="AudioStream" uid="uid://wahgmkkokie2" path="res://Clicky Wicky.mp3" id="4_mgjk6"]
+
+[sub_resource type="Gradient" id="Gradient_icfi2"]
+offsets = PackedFloat32Array(0.012987, 0.688312, 1)
+colors = PackedColorArray(1, 0.639216, 0.403922, 0.784314, 1, 0.364706, 0, 0.784314, 1, 0.164706, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_04lu1"]
+gradient = SubResource("Gradient_icfi2")
+fill = 1
+fill_from = Vector2(0.504587, 0.477064)
+fill_to = Vector2(0.889908, 0.146789)
+
+[sub_resource type="Gradient" id="Gradient_evo0g"]
+offsets = PackedFloat32Array(0, 0.62987, 0.980519)
+colors = PackedColorArray(1, 1, 1, 1, 0.548227, 0.796185, 1, 1, 0.379009, 0.572699, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mgjk6"]
+gradient = SubResource("Gradient_evo0g")
+fill = 1
+fill_from = Vector2(0.5, 0.527523)
+fill_to = Vector2(0.798165, 0.12844)
+
+[node name="tripleshoot" type="Node2D"]
+script = ExtResource("1_yy5v7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, 0)
+texture = ExtResource("2_04lu1")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1, 0)
+texture = ExtResource("3_evo0g")
+
+[node name="PointLight2D3" type="PointLight2D" parent="."]
+rotation = 1.57079
+scale = Vector2(0.355383, -0.381226)
+energy = 2.8
+blend_mode = 2
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_04lu1")
+texture_scale = 7.31
+
+[node name="PointLight2D4" type="PointLight2D" parent="."]
+visible = false
+scale = Vector2(0.397095, 0.364717)
+energy = 2.8
+blend_mode = 2
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_mgjk6")
+texture_scale = 7.31
+
+[node name="shhoot" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_mgjk6")
+volume_db = 10.0
